@@ -2,17 +2,38 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Input for the To Do List</title>
+    <title>To Do List Web Application</title>
 </head>
 <body>
 
+   <h1> Todos</h1>
+    <ul>
+    {% for todo in todos %}
+    <li>
+        <input type="checkbox" name="done" {% if todo['done'] %}checked{% endif %} onchange="this.form.submit()">
+        <span style="text-decoration: {% if todo['done'] %}line-through{% else %}none{% endif %};">
+            {{ todo['task'] }}
+        </span>
+        <a href="{{ url_for('check', index=loop.index0) }}">Check</a>
+        <a href="{{ url_for('edit', index=loop.index0) }}">Edit</a>
+        <a href="{{ url_for('delete', index=loop.index0) }}">Delete</a>
+    </li>
+    {% endfor %}
+</ul>
+
+   <form action="{{url_for('add') }}" method="post">
+       <input type="text" name="todo">
+       <button type="submit"> Add Todo</button>
+   </form>
+
+
 <form>
-    <label for="Taskname">TaskName:</label><br>
-    <input type ="text" id ="Task_name" name ="taskName"><br><br>
+<!--    <label for="Taskname">TaskName:</label><br>-->
+<!--    <input type ="text" id ="Task_name" name ="taskName"><br><br>-->
 
 
-    <label for="Taskdescription">TaskDescription:</label><br>
-    <input type ="text" id ="Task_description" name ="taskDescription"><br><br>
+<!--    <label for="Taskdescription">TaskDescription:</label><br>-->
+<!--    <input type ="text" id ="Task_description" name ="taskDescription"><br><br>-->
 
     <input type ="submit" value ="Submit">
 </form>
